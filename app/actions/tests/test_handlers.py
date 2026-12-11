@@ -352,3 +352,9 @@ async def test_a_bad_wind_direction_code_does_not_stop_the_pull(gundi, mocker):
 
     assert sent == 1
     assert sent_observations(gundi)[0]["additional"] == {"temperature_c": 20.0}
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Weather station readings from Davis WeatherLink."
